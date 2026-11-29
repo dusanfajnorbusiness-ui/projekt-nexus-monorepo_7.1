@@ -23,6 +23,8 @@ import { GlobalPredFooterNode } from "@main-web/components/GlobalPredFooterNode.
 import { GlobalMediaPlayerDIM } from "@shared/components/GlobalMediaPlayerDIM.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
 import { DMLTooltip } from "@shared/components/DMLTooltip.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 
 // ============================================================================
 // 🔊 NEXUS SOUND ENGINE (V4.0 - BROWSER UNLOCK FIX)
@@ -820,6 +822,16 @@ export default function Node_ID02_05() {
           </button>
         </div>
 
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
+        </div>
+
+
         {/* =====================================================================
             5B. TAB 1: ŽIVÝ TERMINÁL DIALÓGU
             ===================================================================== */}
@@ -1077,6 +1089,16 @@ export default function Node_ID02_05() {
                 )}
               </div>
             </section>
+
+            
+{/* ======================================================================== */}
+            {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+            {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+            {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+            {/* ======================================================================== */}
+            <div className="col-span-full my-4 w-full">
+              <ADS slotKey="GRID" />
+            </div>
 
             {/* 🧩 HLAVNÝ OBSAH - DEKOMPRESIA (FÁZA MOFU - Painkiller) */}
             <section className="space-y-4">
@@ -1718,9 +1740,18 @@ export default function Node_ID02_05() {
           </section>
         )}
 
-        {/* =====================================================================
-            5D. TRINITY APPS (LEXIKON ACCORDION OVERVIEW - RESPONSIVE SHIELD V6.5)
-            ===================================================================== */}
+        {/* ======================================================================== */}
+{/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+{/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+{/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+{/* ======================================================================== */}
+<div className="col-span-full my-4 w-full">
+  <ADS slotKey="GRID" />
+</div>
+
+{/* =====================================================================
+  5D. TRINITY APPS (LEXIKON ACCORDION OVERVIEW - RESPONSIVE SHIELD V6.5)
+  ===================================================================== */}
         <section className="mt-12 space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono text-gray-500 uppercase tracking-widest">
             <BookOpen
@@ -1956,16 +1987,22 @@ export default function Node_ID02_05() {
             <span>Secure Tunnel: Encrypted TLS_v1.3</span>
           </div>
         </section>
-      </main>
+      
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+        {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+        {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+        {/* ======================================================================== */}
+        <div className="w-full mt-16 mb-8">
+          <ADS slotKey="STICKY" />
+        </div>
 
-      {/* =====================================================================
-          11. FOOTER
-          ===================================================================== */}
-      <footer className="w-full border-t border-gray-900 pt-8 pb-12 mt-12 bg-black/40">
-        <div className="max-w-7xl mx-auto px-6">
+      <footer className="w-full border-t border-gray-800 pt-8 mt-12 bg-[#020608]/80 relative z-30">
+        <div className="max-w-6xl mx-auto px-4">
           <GlobalPredFooterNode nodeId={NODE_ID} tierColor={TIER_COLOR} />
         </div>
       </footer>
+      </main>
     </div>
   );
 }

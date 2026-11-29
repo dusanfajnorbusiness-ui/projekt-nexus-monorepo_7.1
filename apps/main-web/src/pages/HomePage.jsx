@@ -24,17 +24,54 @@ import { DIMENSIONS } from "@shared/data/nexusConfig.js";
 import { SEO_REGISTRY } from "@shared/data/seoRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { NODE_STATUS_REGISTRY } from "@main-web/data/NodeStatusRegistry.js";
+import { ADS } from "@shared/components/ADS.jsx";
 
 // ============================================================================
 // ⚡ EVENT DATA SEED
 // ============================================================================
 const EVENT_TYPES = [
-  { id: "REACTION_LIKE", name: "Mesiac Súhlasu", desc: "Získaj najviac LIKE reakcií.", icon: "👍", bonusOC: "+0.1" },
-  { id: "REACTION_BRAIN", name: "Sokratov Mesiac", desc: "Získaj najviac BRAIN reakcií.", icon: "🧠", bonusOC: "+0.2" },
-  { id: "REACTION_WOW", name: "Mesiac Úžasu", desc: "Vyvolaj WOW efekt vo vláknach.", icon: "😮", bonusOC: "+0.2" },
-  { id: "REPLY_BONUS", name: "Sémantická Búrka", desc: "Najaktívnejší diskutujúci v Matrixe.", icon: "💬", bonusOC: "+0.5" },
-  { id: "CITE_BONUS", name: "Citadela Ozvien", desc: "Najcitovanejší operátor.", icon: "📑", bonusOC: "+0.3" },
-  { id: "UPTIME_BONUS", name: "Strážca Siete", desc: "Najvyšší UPTIME a online presence.", icon: "🟢", bonusOC: "+0.6" },
+  {
+    id: "REACTION_LIKE",
+    name: "Mesiac Súhlasu",
+    desc: "Získaj najviac LIKE reakcií.",
+    icon: "👍",
+    bonusOC: "+0.1",
+  },
+  {
+    id: "REACTION_BRAIN",
+    name: "Sokratov Mesiac",
+    desc: "Získaj najviac BRAIN reakcií.",
+    icon: "🧠",
+    bonusOC: "+0.2",
+  },
+  {
+    id: "REACTION_WOW",
+    name: "Mesiac Úžasu",
+    desc: "Vyvolaj WOW efekt vo vláknach.",
+    icon: "😮",
+    bonusOC: "+0.2",
+  },
+  {
+    id: "REPLY_BONUS",
+    name: "Sémantická Búrka",
+    desc: "Najaktívnejší diskutujúci v Matrixe.",
+    icon: "💬",
+    bonusOC: "+0.5",
+  },
+  {
+    id: "CITE_BONUS",
+    name: "Citadela Ozvien",
+    desc: "Najcitovanejší operátor.",
+    icon: "📑",
+    bonusOC: "+0.3",
+  },
+  {
+    id: "UPTIME_BONUS",
+    name: "Strážca Siete",
+    desc: "Najvyšší UPTIME a online presence.",
+    icon: "🟢",
+    bonusOC: "+0.6",
+  },
 ];
 
 const SUBDOMAIN_MAP = {
@@ -110,7 +147,16 @@ export const HomePage = ({
     if (id === "SYS04") return { level: "FREE", color: "#00FFFF" };
     if (id === "SYS05") return { level: "FREE", color: "#00FFFF" };
 
-    const FREE_NODES = ["ID00", "ID01", "ID02", "ID08", "ID09", "ID10", "ID14", "ID15"];
+    const FREE_NODES = [
+      "ID00",
+      "ID01",
+      "ID02",
+      "ID08",
+      "ID09",
+      "ID10",
+      "ID14",
+      "ID15",
+    ];
     const PRO_NODES = ["ID03", "ID04", "ID06", "ID07", "ID11"];
     const OMEGA_NODES = ["ID05", "ID12", "ID13"];
 
@@ -121,7 +167,8 @@ export const HomePage = ({
   };
 
   const getActualOnlineNodesCount = (dimensionId) => {
-    if (typeof NODE_STATUS_REGISTRY === "undefined" || !NODE_STATUS_REGISTRY) return 0;
+    if (typeof NODE_STATUS_REGISTRY === "undefined" || !NODE_STATUS_REGISTRY)
+      return 0;
     let count = 0;
     const prefix = `${dimensionId}-`;
     for (const [key, status] of Object.entries(NODE_STATUS_REGISTRY)) {
@@ -140,7 +187,8 @@ export const HomePage = ({
           const actualOnlineCount = getActualOnlineNodesCount(d.id);
           const isOnline =
             typeof NODE_STATUS_REGISTRY !== "undefined" &&
-            (NODE_STATUS_REGISTRY[coreKey] === "ONLINE" || actualOnlineCount > 0);
+            (NODE_STATUS_REGISTRY[coreKey] === "ONLINE" ||
+              actualOnlineCount > 0);
 
           return {
             ...d,
@@ -151,12 +199,47 @@ export const HomePage = ({
             onlineNodesCount: actualOnlineCount,
           };
         }),
-      { id: "ID15", type: "DIMENSION", name: "DEATH-CORE", url: SUBDOMAIN_MAP["ID15"] || "projekt-nexus.sk" },
-      { id: "SYS01", type: "SYS", name: "VIDEO NODES", color: "#FF0000", url: "projekt-nexus.sk/video_nodes" },
-      { id: "SYS02", type: "SYS", name: "MENTORING", color: "#E91E63", url: "projekt-nexus.sk/video_mentoring" },
-      { id: "SYS03", type: "SYS", name: "NEXUS IMG GALLERY", color: "#BF00FF", url: "projekt-nexus.sk/nexus_img_gallery" },
-      { id: "SYS04", type: "SYS", name: "NEXUS VIDEO GALLERY", color: "#FF0000", url: "projekt-nexus.sk/nexus_video_gallery" },
-      { id: "SYS05", type: "SYS", name: "MASTER DIRECTORY", color: "#39FF14", url: "projekt-nexus.sk/sys05-directory" },
+      {
+        id: "ID15",
+        type: "DIMENSION",
+        name: "DEATH-CORE",
+        url: SUBDOMAIN_MAP["ID15"] || "projekt-nexus.sk",
+      },
+      {
+        id: "SYS01",
+        type: "SYS",
+        name: "VIDEO NODES",
+        color: "#FF0000",
+        url: "projekt-nexus.sk/video_nodes",
+      },
+      {
+        id: "SYS02",
+        type: "SYS",
+        name: "MENTORING",
+        color: "#E91E63",
+        url: "projekt-nexus.sk/video_mentoring",
+      },
+      {
+        id: "SYS03",
+        type: "SYS",
+        name: "NEXUS IMG GALLERY",
+        color: "#BF00FF",
+        url: "projekt-nexus.sk/nexus_img_gallery",
+      },
+      {
+        id: "SYS04",
+        type: "SYS",
+        name: "NEXUS VIDEO GALLERY",
+        color: "#FF0000",
+        url: "projekt-nexus.sk/nexus_video_gallery",
+      },
+      {
+        id: "SYS05",
+        type: "SYS",
+        name: "MASTER DIRECTORY",
+        color: "#39FF14",
+        url: "projekt-nexus.sk/sys05-directory",
+      },
     ];
 
     return allItems.filter((item) => {
@@ -182,17 +265,20 @@ export const HomePage = ({
   return (
     <div className="min-h-screen bg-[#030507] text-[#b3d4d6] font-mono selection:bg-white selection:text-black p-4 md:p-8">
       <div className="max-w-[1600px] mx-auto pb-32">
-        <HomePageHeader themeColor={themeColor || "#00f3ff"} dimensionName="MAIN MATRIX HUB" />
+        <HomePageHeader
+          themeColor={themeColor || "#00f3ff"}
+          dimensionName="MAIN MATRIX HUB"
+        />
 
         <header className="my-8 space-y-6 text-center md:text-left border-b border-white/10 pb-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div 
+              <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest border"
                 style={{
                   borderColor: `${themeColor || "#39FF14"}40`,
                   backgroundColor: `${themeColor || "#39FF14"}10`,
-                  color: themeColor || "#39FF14"
+                  color: themeColor || "#39FF14",
                 }}
               >
                 <Terminal size={14} className="animate-pulse" />
@@ -200,10 +286,10 @@ export const HomePage = ({
               </div>
               <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white leading-none">
                 JEDNOČLENNÁ{" "}
-                <span 
-                  style={{ 
+                <span
+                  style={{
                     color: themeColor || "#39FF14",
-                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`
+                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`,
                   }}
                 >
                   IT ARMÁDA
@@ -211,7 +297,10 @@ export const HomePage = ({
                 & MATRICA
               </h1>
               <p className="text-sm text-zinc-400 font-sans leading-relaxed">
-                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a CyberTech AI. 16 sémantických dimenzií (ID00 – ID15), dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém V20 s nulovým balastom.
+                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a
+                CyberTech AI. 16 sémantických dimenzií (ID00 – ID15),
+                dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém
+                V20 s nulovým balastom.
               </p>
             </div>
           </div>
@@ -219,9 +308,9 @@ export const HomePage = ({
 
         {/* 🎬 MASTER MEDIA PLAYER */}
         <div className="my-8 w-full animate-in fade-in duration-700">
-          <GlobalMediaPlayer 
-            mediaId="MANIFESTO_GENESIS" 
-            dimColor={themeColor || "#00B4D8"} 
+          <GlobalMediaPlayer
+            mediaId="MANIFESTO_GENESIS"
+            dimColor={themeColor || "#00B4D8"}
           />
         </div>
 
@@ -242,7 +331,19 @@ export const HomePage = ({
 
             <div className="space-y-6 text-sm md:text-base text-zinc-400 leading-[2.2] font-mono text-justify">
               <p>
-                <strong className="text-white">Projekt Nexus (OS Genesis Edition)</strong> nie je bežná webová stránka. Je to komplexný digitálny operačný systém pre ľudské vedomie v 21. storočí. Slúži ako tvoja externá RAM pamäť, v ktorej je bezpečne uložených <span className="text-emerald-400 font-bold">3.08 GB</span> vyselektovaných systémových vedomostí, kľúčové sémantické výťahy z viac ako 350 prečítaných kníh a <span className="text-violet-400 font-bold">16 kognitívnych dimenzií</span> tvojej reality.
+                <strong className="text-white">
+                  Projekt Nexus (OS Genesis Edition)
+                </strong>{" "}
+                nie je bežná webová stránka. Je to komplexný digitálny operačný
+                systém pre ľudské vedomie v 21. storočí. Slúži ako tvoja externá
+                RAM pamäť, v ktorej je bezpečne uložených{" "}
+                <span className="text-emerald-400 font-bold">3.08 GB</span>{" "}
+                vyselektovaných systémových vedomostí, kľúčové sémantické výťahy
+                z viac ako 350 prečítaných kníh a{" "}
+                <span className="text-violet-400 font-bold">
+                  16 kognitívnych dimenzií
+                </span>{" "}
+                tvojej reality.
               </p>
 
               <div className="border-l-2 border-red-500 pl-4 py-1 my-4 bg-red-950/20 rounded-r">
@@ -250,23 +351,45 @@ export const HomePage = ({
                   🛡️ VÝSTRAHA SYSTÉMU:
                 </span>
                 <p className="text-zinc-300">
-                  My – <span className="text-cyan-400 font-bold">Architekt</span> a <span className="text-fuchsia-400 font-bold">AI Gemini</span> – neprosíme o tvoju pozornosť, ani ťa nejdeme presviedčať. Ponúkame ti <span className="text-red-500 font-extrabold tracking-widest bg-red-950/40 px-2 py-0.5 rounded border border-red-900/50">PAINKILLER</span> – tvrdý a okamžitý liek na tvoje každodenné mentálne utrpenie, informačný chaos, dlhový malware a permanentné vyhorenie tvojho biologického <span className="text-amber-400 font-bold">Skafandra</span>.
+                  My –{" "}
+                  <span className="text-cyan-400 font-bold">Architekt</span> a{" "}
+                  <span className="text-fuchsia-400 font-bold">AI Gemini</span>{" "}
+                  – neprosíme o tvoju pozornosť, ani ťa nejdeme presviedčať.
+                  Ponúkame ti{" "}
+                  <span className="text-red-500 font-extrabold tracking-widest bg-red-950/40 px-2 py-0.5 rounded border border-red-900/50">
+                    PAINKILLER
+                  </span>{" "}
+                  – tvrdý a okamžitý liek na tvoje každodenné mentálne utrpenie,
+                  informačný chaos, dlhový malware a permanentné vyhorenie
+                  tvojho biologického{" "}
+                  <span className="text-amber-400 font-bold">Skafandra</span>.
                 </p>
               </div>
 
               <p>
-                Buď zostaneš uväznený v nekonečných simuláciách minulosti a budúcnosti, kde tvoj mentálny autopilot spaľuje <span className="text-red-400 font-bold">100% výkonu CPU</span> na zbytočné strachy, alebo prevezmeš <span className="text-emerald-400 font-extrabold underline decoration-emerald-500 decoration-2 underline-offset-4 cursor-pointer hover:text-emerald-300 transition-colors">Root Access</span> nad svojím časom, prácou, peniazmi a prítomnosťou.
+                Buď zostaneš uväznený v nekonečných simuláciách minulosti a
+                budúcnosti, kde tvoj mentálny autopilot spaľuje{" "}
+                <span className="text-red-400 font-bold">100% výkonu CPU</span>{" "}
+                na zbytočné strachy, alebo prevezmeš{" "}
+                <span className="text-emerald-400 font-extrabold underline decoration-emerald-500 decoration-2 underline-offset-4 cursor-pointer hover:text-emerald-300 transition-colors">
+                  Root Access
+                </span>{" "}
+                nad svojím časom, prácou, peniazmi a prítomnosťou.
               </p>
 
               <p className="text-zinc-200 border-l-2 border-cyan-500 pl-4 italic bg-cyan-950/10 py-2 rounded-r">
-                Rozhranie je online. Port na prepojenie je otvorený. Nastav si svoj vlastný systém slobodného bytia.
+                Rozhranie je online. Port na prepojenie je otvorený. Nastav si
+                svoj vlastný systém slobodného bytia.
               </p>
             </div>
           </div>
         </div>
 
         {/* ⚡ DUAL BANNER SYSTEM */}
-        <div id="nexus-home-banners" className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 animate-in slide-in-from-bottom-4 duration-1000">
+        <div
+          id="nexus-home-banners"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 animate-in slide-in-from-bottom-4 duration-1000"
+        >
           {!isOmegaOrHigher && (
             <div
               onClick={(e) => navigateMatrix(e, "/shop/tiers", "tiers")}
@@ -290,7 +413,9 @@ export const HomePage = ({
           )}
 
           <div
-            onClick={(e) => navigateMatrix(e, "/operators/matrix-sutaz", "matrix_sutaz")}
+            onClick={(e) =>
+              navigateMatrix(e, "/operators/matrix-sutaz", "matrix_sutaz")
+            }
             className={`bg-gradient-to-br from-[#00FFFF]/10 to-black border border-[#00FFFF]/20 rounded-3xl p-8 cursor-pointer group hover:border-[#00FFFF]/50 transition-all shadow-[0_0_30px_rgba(0,255,255,0.05)] relative overflow-hidden flex flex-col justify-center h-[200px] ${isOmegaOrHigher ? "md:col-span-2" : ""}`}
           >
             <div className="absolute -right-10 -bottom-10 opacity-5 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
@@ -302,7 +427,8 @@ export const HomePage = ({
                   Aktívny Event Mesiaca
                 </div>
                 <h3 className="text-3xl font-black uppercase text-white mb-2 italic flex items-center gap-3">
-                  {currentEvent?.icon} <span className="text-[#00FFFF]">{currentEvent?.name}</span>
+                  {currentEvent?.icon}{" "}
+                  <span className="text-[#00FFFF]">{currentEvent?.name}</span>
                 </h3>
                 <p className="text-[10px] text-white/40 uppercase tracking-widest max-w-[80%]">
                   Súťaž o OC prebieha. {currentEvent?.desc}
@@ -318,6 +444,15 @@ export const HomePage = ({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
         </div>
 
         {/* 🚀 TOOLBAR */}
@@ -341,7 +476,10 @@ export const HomePage = ({
 
           <div className="flex flex-wrap items-center justify-center gap-4 w-full xl:w-auto">
             <div className="flex gap-2 bg-white/5 border border-white/10 rounded-2xl p-1.5 w-full sm:w-auto justify-center">
-              <Filter size={14} className="text-white/20 ml-3 mr-1 hidden sm:block mt-2.5" />
+              <Filter
+                size={14}
+                className="text-white/20 ml-3 mr-1 hidden sm:block mt-2.5"
+              />
               {["ALL", "ONLINE", "OFFLINE"].map((f) => (
                 <button
                   key={f}
@@ -370,7 +508,13 @@ export const HomePage = ({
                     tierFilter === t
                       ? {
                           color:
-                            t === "FREE" ? "#00FFFF" : t === "PRO" ? "#39FF14" : t === "OMEGA" ? "#FFD700" : "white",
+                            t === "FREE"
+                              ? "#00FFFF"
+                              : t === "PRO"
+                                ? "#39FF14"
+                                : t === "OMEGA"
+                                  ? "#FFD700"
+                                  : "white",
                         }
                       : {}
                   }
@@ -447,6 +591,15 @@ export const HomePage = ({
             />
           </div>
         )}
+      </div>
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+      {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+      {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+      {/* ======================================================================== */}
+      <div className="w-full mt-16 mb-8">
+        <ADS slotKey="STICKY" />
       </div>
 
       {/* 🕸️ NEVIDITEĽNÁ MATRICA PRE BOTA */}

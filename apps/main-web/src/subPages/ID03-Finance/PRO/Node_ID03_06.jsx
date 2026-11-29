@@ -23,6 +23,8 @@ import { GlobalPredFooterNode } from "@main-web/components/GlobalPredFooterNode.
 import { GlobalMediaPlayerDIM } from "@shared/components/GlobalMediaPlayerDIM.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
 import { DMLTooltip } from "@shared/components/DMLTooltip.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 
 // ============================================================================
 // 🔊 NEXUS SOUND ENGINE (V4.0 - BROWSER UNLOCK FIX)
@@ -958,6 +960,15 @@ export default function Node_ID03_06() {
           </button>
         </div>
 
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
+        </div>
+
         {/* Tab 1: Live Terminal Dialogue */}
         {activeTab === "chat" && (
           <div className="space-y-12 relative z-10">
@@ -1258,6 +1269,15 @@ export default function Node_ID03_06() {
                 )}
               </div>
             </section>
+
+            {/* ======================================================================== */}
+            {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+            {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+            {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+            {/* ======================================================================== */}
+            <div className="w-full my-8">
+              <ADS slotKey="BANNER" />
+            </div>
 
             {/* 3C. MAIN CONTENT - DECOMPRESSION (MOFU) */}
             <section className="space-y-4">
@@ -1717,6 +1737,15 @@ export default function Node_ID03_06() {
                 )}
               </div>
             </section>
+
+                {/* ======================================================================== */}
+{/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+{/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+{/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+{/* ======================================================================== */}
+<div className="col-span-full my-4 w-full">
+  <ADS slotKey="GRID" />
+</div>
 
             {/* 3F. TRINITY APPS (LEXIKON ACCORDION OVERVIEW) */}
             <section className="mt-12 space-y-4">
@@ -2317,14 +2346,22 @@ export default function Node_ID03_06() {
             <span>Secure Tunnel: Encrypted TLS_v1.3</span>
           </div>
         </section>
-      </main>
+      
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+        {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+        {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+        {/* ======================================================================== */}
+        <div className="w-full mt-16 mb-8">
+          <ADS slotKey="STICKY" />
+        </div>
 
-      {/* =====================================================================
-          6. FOOTER
-          ===================================================================== */}
-      <footer className="w-full border-t border-gray-900 pt-8 mt-12 pb-12">
-        <GlobalPredFooterNode nodeId="ID03-06" tierColor="#39FF14" />
+      <footer className="w-full border-t border-gray-800 pt-8 mt-12 bg-[#020608]/80 relative z-30">
+        <div className="max-w-6xl mx-auto px-4">
+          <GlobalPredFooterNode nodeId={NODE_ID} tierColor={TIER_COLOR} />
+        </div>
       </footer>
+      </main>
     </div>
   );
 }
