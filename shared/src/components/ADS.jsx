@@ -31,6 +31,23 @@ export const ADS = ({
   const config = ADS_CONFIG[slotKey];
   if (!config) return null;
 
+   // Detekcia, či ide o dočasné/zástupné ID slotu pred schválením Google AdSense
+  const isPendingApproval = 
+    !config.googleSlot || 
+    config.googleSlot === "1234567890" || 
+    config.googleSlot === "0987654321";
+
+  // ⚡ 1. HYBRIDNÉ RIEŠENIE: Okamžitý prechod na Promo (žiadne prázdne čierne škatule na webe)
+  if (forcePromo || adSenseFailed || isPendingApproval) {
+    return (
+      <NexusMembershipPromo
+        variant={slotKey === "hubGridBreaker" ? "gridBreaker" : "leaderboard"}
+        userState={userState}
+        userTier={resolvedTier}
+      />
+    );
+  }
+
   // 2. Inicializácia Google AdSense push po načítaní do DOM
   useEffect(() => {
     if (!forcePromo) {
