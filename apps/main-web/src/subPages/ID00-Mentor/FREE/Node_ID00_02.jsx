@@ -36,6 +36,11 @@ import MetaTags from "@shared/components/MetaTags.jsx";
 import { DMLTooltip } from "@shared/components/DMLTooltip.jsx";
 
 // ============================================================================
+// 📢 REKLAMNÝ & MONETIZAČNÝ SYSTÉM (OS GENESIS CHAMELEÓN ENGINE V20)
+// ============================================================================
+import { ADS } from "@shared/components/ADS.jsx";
+
+// ============================================================================
 // 🔊 NEXUS SOUND ENGINE (V4.0 - BROWSER UNLOCK FIX)
 // DESIGNED BY | SERGEANT [CORE] DUŠAN FAJNOR
 // --------------------------------------------------------------------------
@@ -1156,6 +1161,15 @@ export default function Node_ID00_02() {
           </button>
         </div>
 
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
+        </div>
+
         {/* =====================================================================
             5. ŽIVÝ DIALÓG (Tab Content: CHAT)
             ===================================================================== */}
@@ -1860,8 +1874,6 @@ export default function Node_ID00_02() {
             )}
           </div>
         </section>
-
-        
 
         {/* =====================================================================
             9. 🚀 UPLINK TERMINAL (Vykonaj akciu hneď teraz!)
