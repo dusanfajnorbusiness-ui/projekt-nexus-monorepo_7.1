@@ -10,7 +10,20 @@ import { checkPermission } from "@shared/data/permissionsRegistry.js";
 import { SEO_REGISTRY } from "@shared/data/seoRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { NODE_STATUS_REGISTRY } from "@main-web/data/NodeStatusRegistry.js";
-import { Crown, FileText, Filter, Globe, Grid2X2, LayoutGrid, List, Search, Shield, Target, Terminal } from "lucide-react";
+import { ADS } from "@shared/components/ADS.jsx";
+import {
+  Crown,
+  FileText,
+  Filter,
+  Globe,
+  Grid2X2,
+  LayoutGrid,
+  List,
+  Search,
+  Shield,
+  Target,
+  Terminal,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
@@ -391,11 +404,12 @@ export const HomePage = ({
         .map((d) => {
           const coreKey = `${d.id}_CORE`;
           const actualOnlineCount = getActualOnlineNodesCount(d.id);
-          
+
           // Karta je ONLINE ak je v registri _CORE: "ONLINE" ALEBO má živé uzly > 0
-          const isOnline = 
+          const isOnline =
             typeof NODE_STATUS_REGISTRY !== "undefined" &&
-            (NODE_STATUS_REGISTRY[coreKey] === "ONLINE" || actualOnlineCount > 0);
+            (NODE_STATUS_REGISTRY[coreKey] === "ONLINE" ||
+              actualOnlineCount > 0);
 
           return {
             ...d,
@@ -474,17 +488,20 @@ export const HomePage = ({
   return (
     <div className="min-h-screen bg-[#030507] text-[#b3d4d6] font-mono selection:bg-white selection:text-black p-4 md:p-8">
       <div className="max-w-[1600px] mx-auto pb-32">
-        <HomePageHeader themeColor={themeColor || "#00f3ff"} dimensionName="MAIN MATRIX HUB" />
+        <HomePageHeader
+          themeColor={themeColor || "#00f3ff"}
+          dimensionName="MAIN MATRIX HUB"
+        />
 
-      <header className="my-8 space-y-6 text-center md:text-left border-b border-white/10 pb-8">
+        <header className="my-8 space-y-6 text-center md:text-left border-b border-white/10 pb-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div 
+              <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest border"
                 style={{
                   borderColor: `${themeColor || "#39FF14"}40`,
                   backgroundColor: `${themeColor || "#39FF14"}10`,
-                  color: themeColor || "#39FF14"
+                  color: themeColor || "#39FF14",
                 }}
               >
                 <Terminal size={14} className="animate-pulse" />
@@ -492,10 +509,10 @@ export const HomePage = ({
               </div>
               <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white leading-none">
                 JEDNOČLENNÁ{" "}
-                <span 
-                  style={{ 
+                <span
+                  style={{
                     color: themeColor || "#39FF14",
-                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`
+                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`,
                   }}
                 >
                   IT ARMÁDA
@@ -503,7 +520,10 @@ export const HomePage = ({
                 & MATRICA
               </h1>
               <p className="text-sm text-zinc-400 font-sans leading-relaxed">
-                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a CyberTech AI. 16 sémantických dimenzií (ID00 – ID15), dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém V20 s nulovým balastom.
+                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a
+                CyberTech AI. 16 sémantických dimenzií (ID00 – ID15),
+                dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém
+                V20 s nulovým balastom.
               </p>
             </div>
           </div>
@@ -511,9 +531,9 @@ export const HomePage = ({
 
         {/* 🎬 MASTER MEDIA PLAYER (MANIFESTO_GENESIS) */}
         <div className="my-8 w-full animate-in fade-in duration-700">
-          <GlobalMediaPlayer 
-            mediaId="MANIFESTO_GENESIS" 
-            dimColor={themeColor || "#00B4D8"} 
+          <GlobalMediaPlayer
+            mediaId="MANIFESTO_GENESIS"
+            dimColor={themeColor || "#00B4D8"}
           />
         </div>
 
@@ -669,6 +689,12 @@ export const HomePage = ({
           </div>
         </div>
 
+        {/* 📢 REKLAMNÝ SLOT: TOP LEADERBOARD // Zobrazuje sa výhradne pre QUEST a FREE */}
+        <ADS
+          slotKey="topLeaderboard"
+          userTier={currentUser?.tier || currentUser?.role || "FREE"}
+        />
+
         {/* 🚀 TOOLBAR (Filtre, Hľadanie, TIER, View) */}
 
         <div
@@ -789,7 +815,10 @@ export const HomePage = ({
           <div
             className={`grid gap-6 xl:gap-8 ${viewMode === "GRID_MD" ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3" : viewMode === "GRID_SM" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"}`}
           >
-            {filteredItems.map((item) => {
+            {filteredItems.map((item, index) => {
+              // 📢 Výpočet: každých 6 kariet vložiť reklamný medziriadok
+              const showInFeedAd = index > 0 && index % 6 === 0;
+
               // 1. Zabezpečenie čítania statusu z Registra (Aj pre ID aj pre SYS)
               const isOnline =
                 typeof NODE_STATUS_REGISTRY !== "undefined" &&
@@ -808,6 +837,8 @@ export const HomePage = ({
               const tierData = getTierForNode(item.id);
 
               const isLocked = !checkPermission(currentUser, tierData.level);
+
+                
 
               const handleCardClick = (e) => {
                 if (isLocked) {
@@ -843,9 +874,18 @@ export const HomePage = ({
               };
               const cardImg = HOMEPAGE_CARD_IMAGES[item.id] || null;
 
-              return (
-                <div
-                  key={item.id}
+             return (
+                <React.Fragment key={item.id || index}>
+                  {showInFeedAd && (
+                    <div className="col-span-full w-full my-4">
+                      <ADS 
+                        slotKey="hubGridBreaker" 
+                        userTier={currentUser?.tier || currentUser?.role || "FREE"} 
+                      />
+                    </div>
+                  )}
+                  <div
+
                   id={`nexus-home-${item.id}`} // 🚀 TOTO JE TVOJA DYNAMICKÁ KOTVA PRE VÝŤAH
                   onClick={() => {
                     if (SoundFX.click) SoundFX.click();
@@ -1083,6 +1123,7 @@ export const HomePage = ({
                     />
                   )}
                 </div>
+                </React.Fragment>
               );
             })}
           </div>
