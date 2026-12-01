@@ -10,7 +10,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+
 import App from "./App.jsx";
+
 import "./index.css";
 
 const rootElement = document.getElementById("root");
@@ -23,9 +25,11 @@ if (!rootElement) {
 } else {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
+      <HelmetProvider>
       <BrowserRouter basename={window.location.pathname.startsWith("/shared") ? "/shared" : "/"}>
         <App />
       </BrowserRouter>
+      </HelmetProvider>
     </React.StrictMode>
   );
 
