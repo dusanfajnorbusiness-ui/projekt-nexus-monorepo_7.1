@@ -7,14 +7,15 @@
 // CORE_VERSION: MAIN-BOOT-V20.95
 // ============================================================================
 
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { App } from "./App.jsx";
-import "./index.css";
-
 // ============================================================================
 // ⚠️ DEFENZÍVNY CENTRÁLNY BOOTSTRAPPER PRE OS GENESIS
 // ============================================================================
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { HelmetProvider } from "react-helmet-async";
+import { App } from "./App.jsx";
+import "./index.css";
 
 const rootElement = document.getElementById("root");
 
@@ -26,10 +27,11 @@ if (!rootElement) {
 } else {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <App />
+      <HelmetProvider>
+        <App />
+      </HelmetProvider>
     </React.StrictMode>
   );
-
   console.log(
     "%c[NEXUS OS]: UNIFIED_BOOT_SEQUENCE_COMPLETE // 100% READY",
     "color: #39FF14; font-weight: bold; background: #000; padding: 4px 8px; border-radius: 4px;"
