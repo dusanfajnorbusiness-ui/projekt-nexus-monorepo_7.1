@@ -5,7 +5,23 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/shop/assets/(.*)",
+      "destination": "/shop/assets/$1"
+    },
+    {
+      "source": "/shop",
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/shop/(.*)",
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/((?!assets/|shop/assets/).*)",
       "destination": "/index.html"
     }
   ]

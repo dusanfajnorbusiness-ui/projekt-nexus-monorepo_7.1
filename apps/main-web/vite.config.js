@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 // ============================================================================
 // 👑 PROJECT NEXUS — OS GENESIS EDITION (V20 SUBDOMAINS NETWORK CONFIG)
-// Súbor: apps/subdomena/vite.config.js
+// Súbor: apps/main-web/vite.config.js
 // Status: 100% GROUNDED // UNIFIKOVANÝ PORT MATRIX [51800 - 51815]
 // ============================================================================
 // 📡 REGISTER PORTOV SUBDOMÉN OS GENESIS:

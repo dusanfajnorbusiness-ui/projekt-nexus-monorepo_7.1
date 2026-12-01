@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 // ============================================================================
 // 👑 PROJECT NEXUS — OS GENESIS EDITION (V20 SUBDOMAINS NETWORK CONFIG)
-// Súbor: apps/subdomena/vite.config.js
+// Súbor: apps/shop/vite.config.js
 // Status: 100% GROUNDED // UNIFIKOVANÝ PORT MATRIX [51800 - 51815]
 // ============================================================================
 // 📡 REGISTER PORTOV SUBDOMÉN OS GENESIS:
@@ -22,4 +22,12 @@
 
 import createViteConfig from "../../vite.config.base.js";
 
-export default createViteConfig(__dirname, 5175);
+const config = createViteConfig(__dirname, 5175);
+
+// 🛡️ V20 MONOREPO SUBPATH SHIELD:
+// V produkčnom builde servujeme assety zo sub-cesty /shop/ (alebo relatívne ./)
+export default {
+  ...config,
+  base: process.env.NODE_ENV === "production" ? "/shop/" : "/",
+};
+// ⚡
