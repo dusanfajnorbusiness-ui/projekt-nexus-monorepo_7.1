@@ -5,6 +5,30 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/settings/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/operators/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/uplink/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/((?!assets/|img-nexus/|ns-img/|ads.txt|favicon.ico|robots.txt|sitemap.xml).*)",
       "destination": "/index.html"
     }
