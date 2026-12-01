@@ -41,28 +41,17 @@ import SettingsPage from "@settings/pages/SettingsPage.jsx";
 import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
 import { GlobalFooter } from "@shared/components/GlobalFooter.jsx";
 import { GlobalHamburgerMenu } from "@shared/components/GlobalHamburgerMenu.jsx";
-import { GlobalMessages } from "@shared/components/GlobalMessages.jsx";
-import { GlobalProfil } from "@shared/components/GlobalProfil.jsx";
-import MetaTags from "@shared/components/MetaTags.jsx";
-import {
-  AuthRoute,
-  PublicRoute,
-  StrictRoute,
-} from "@shared/components/NexusRouting.jsx";
-import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
-import { GlobalNexusDropdown } from "@shared/components/GlobalNexusDropdown.jsx";
-import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
-import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
 import { GlobalMediaPlayerBRAND } from "@shared/components/GlobalMediaPlayerBRAND.jsx";
-import {
-  GLOBAL_MEDIA_REGISTER,
-  getMediaData,
-  SYSTEM_STANDBY_AWAITING,
-} from "@shared/data/GlobalMediaPlayerBRAND.js";
-import {
-  NexusThemePropsProvider,
-  useNexusThemeProps,
-} from "@shared/components/NexusThemePropsContext.jsx";
+import { GlobalMessages } from "@shared/components/GlobalMessages.jsx";
+import { GlobalNexusDropdown } from "@shared/components/GlobalNexusDropdown.jsx";
+import { GlobalProfil } from "@shared/components/GlobalProfil.jsx";
+import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
+import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
+import MetaTags from "@shared/components/MetaTags.jsx";
+import { AuthRoute, PublicRoute, StrictRoute } from "@shared/components/NexusRouting.jsx";
+import { NexusThemePropsProvider, useNexusThemeProps } from "@shared/components/NexusThemePropsContext.jsx";
+import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
+import { getMediaData, GLOBAL_MEDIA_REGISTER, SYSTEM_STANDBY_AWAITING } from "@shared/data/GlobalMediaPlayerBRAND.js";
 // 🗄️ 2. DÁTA A REGISTRE (@shared/data/)
 import { DIMENSIONS, getTierColor } from "@shared/data/nexusConfig.js";
 import { checkPermission } from "@shared/data/permissionsRegistry.js";
@@ -83,27 +72,8 @@ import ShopDocumentsMedia from "@shop/components/ShopDocumentsMedia.jsx";
 import ShopImageMedia from "@shop/components/ShopImageMedia.jsx";
 import ShopVideoMedia from "@shop/components/ShopVideoMedia.jsx";
 import ShopPage from "@shop/pages/ShopPage.jsx";
-
 import UplinkModal from "@uplink/pages/UplinkModal.jsx";
-import {
-  Activity,
-  AlertTriangle,
-  Briefcase,
-  Cpu,
-  Database,
-  Grid,
-  LogOut,
-  Mail,
-  Settings,
-  Shield,
-  ShieldAlert,
-  ShoppingCart,
-  Terminal,
-  User,
-  Users,
-  Wallet,
-  Wand2,
-} from "lucide-react";
+import { Activity, AlertTriangle, Briefcase, Cpu, Database, Grid, LogOut, Mail, Settings, Shield, ShieldAlert, ShoppingCart, Terminal, User, Users, Wallet, Wand2 } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
@@ -1931,19 +1901,33 @@ export function App() {
                   {/* 🛒 3. E-SHOP SURODENCI (Tokenomics & Media)             */}
                   {/* ======================================================= */}
                   <Route
-                    path="/shop/*"
-                    element={
-                      <GlobalQuestAuth activeUser={userState}>
-                        <ShopPage
-                          setActiveTab={setActiveTab}
-                          userState={userState}
-                          themeColor={themeColor}
-                          setThemeColor={setThemeColor}
-                          onThemeChange={setThemeColor}
-                        />
-                      </GlobalQuestAuth>
-                    }
-                  />
+  path="/shop"
+  element={
+    <GlobalQuestAuth activeUser={userState}>
+      <ShopPage
+        setActiveTab={setActiveTab}
+        userState={userState}
+        themeColor={themeColor}
+        setThemeColor={setThemeColor}
+        onThemeChange={setThemeColor}
+      />
+    </GlobalQuestAuth>
+  }
+/>
+<Route
+  path="/shop/*"
+  element={
+    <GlobalQuestAuth activeUser={userState}>
+      <ShopPage
+        setActiveTab={setActiveTab}
+        userState={userState}
+        themeColor={themeColor}
+        setThemeColor={setThemeColor}
+        onThemeChange={setThemeColor}
+      />
+    </GlobalQuestAuth>
+  }
+/>
                   <Route
                     path="/shop/documents/*"
                     element={
