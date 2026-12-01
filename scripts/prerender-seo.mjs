@@ -187,19 +187,54 @@ async function executeGlobalPrerender() {
     fs.writeFileSync(mainWebDistSitemapPath, sitemapXml, "utf8");
   }
 
-const mainDist = path.join(ROOT_DIR, "apps/main-web/dist");
+ const mainDist = path.join(ROOT_DIR, "apps/main-web/dist");
   const subApps = ["agency", "shop", "blog", "operators", "settings", "admin", "uplink"];
 
   if (fs.existsSync(mainDist)) {
+    const mainTemplatePath = path.join(mainDist, "index.html");
+    const mainTemplateHtml = fs.readFileSync(mainTemplatePath, "utf8");
+
     subApps.forEach((subApp) => {
-      const srcDist = path.join(ROOT_DIR, `apps/${subApp}/dist`);
-      const targetDist = path.join(mainDist, subApp);
-      if (fs.existsSync(srcDist)) {
-        fs.cpSync(srcDist, targetDist, { recursive: true });
-        console.log(`📦 [V20 DIST SYNC]: apps/${subApp}/dist ➔ main-web/dist/${subApp}`);
-      }
+      const subAppRoute = `/${subApp}`;
+      const targetDir = path.join(mainDist, subApp);
+      fs.mkdirSync(targetDir, { recursive: true });
+
+      // 🎯 Načítanie presných metadát z /shared/src/data/seoRegistry.js
+      const seo = SEO_REGISTRY[subAppRoute] || {};
+      const title = seo.ogTitle || seo.title || `PROJEKT NEXUS | ${subApp.toUpperCase()}`;
+      const desc = seo.ogDescription || seo.description || `Oficiálny uzol ${subApp} v Sieti OS Genesis.`;
+      const ogUrl = seo.ogUrl || `${baseUrl}${subAppRoute}`;
+      const canonicalUrl = seo.fallbackUrl || ogUrl;
+      const image = seo.ogImage || seo.image || `${baseUrl}/img-nexus/pages/${subApp}Page.jpg`;
+      const themeColor = seo.themeColor || "#39FF14";
+
+      const ogTags = `
+    <link rel="canonical" href="${canonicalUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${ogUrl}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${desc}" />
+    <meta property="og:image" content="${image}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${desc}" />
+    <meta name="twitter:image" content="${image}" />
+      `;
+
+      let subHtml = mainTemplateHtml
+        .replace(/<title>.*?<\/title>/i, `<title>${title}</title>`)
+        .replace(/<meta name="description" content=".*?"\s*\/?>/i, `<meta name="description" content="${desc}" />`)
+        .replace(/<meta name="theme-color" content=".*?"\s*\/?>/i, `<meta name="theme-color" content="${themeColor}" />`);
+
+      subHtml = subHtml.replace("</head>", `${ogTags}\n</head>`);
+      fs.writeFileSync(path.join(targetDir, "index.html"), subHtml, "utf8");
+
+      console.log(`  🟢 [SEO NODE BAKED] ➔ ${subAppRoute} (Chrbtica: main-web | Dáta: seoRegistry)`);
+      totalProcessed++;
+      globalSitemapRoutes.add(subAppRoute);
     });
   }
+
 
   console.log(
     `✅ [NEXUS MASTER SEO V20]: Úspešne vygenerovaných ${totalProcessed} statických uzlov a sitemap.xml!`,

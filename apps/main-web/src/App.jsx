@@ -48,10 +48,21 @@ import { GlobalProfil } from "@shared/components/GlobalProfil.jsx";
 import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
 import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
-import { AuthRoute, PublicRoute, StrictRoute } from "@shared/components/NexusRouting.jsx";
-import { NexusThemePropsProvider, useNexusThemeProps } from "@shared/components/NexusThemePropsContext.jsx";
+import {
+  AuthRoute,
+  PublicRoute,
+  StrictRoute,
+} from "@shared/components/NexusRouting.jsx";
+import {
+  NexusThemePropsProvider,
+  useNexusThemeProps,
+} from "@shared/components/NexusThemePropsContext.jsx";
 import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
-import { getMediaData, GLOBAL_MEDIA_REGISTER, SYSTEM_STANDBY_AWAITING } from "@shared/data/GlobalMediaPlayerBRAND.js";
+import {
+  getMediaData,
+  GLOBAL_MEDIA_REGISTER,
+  SYSTEM_STANDBY_AWAITING,
+} from "@shared/data/GlobalMediaPlayerBRAND.js";
 // 🗄️ 2. DÁTA A REGISTRE (@shared/data/)
 import { DIMENSIONS, getTierColor } from "@shared/data/nexusConfig.js";
 import { checkPermission } from "@shared/data/permissionsRegistry.js";
@@ -73,7 +84,25 @@ import ShopImageMedia from "@shop/components/ShopImageMedia.jsx";
 import ShopVideoMedia from "@shop/components/ShopVideoMedia.jsx";
 import ShopPage from "@shop/pages/ShopPage.jsx";
 import UplinkModal from "@uplink/pages/UplinkModal.jsx";
-import { Activity, AlertTriangle, Briefcase, Cpu, Database, Grid, LogOut, Mail, Settings, Shield, ShieldAlert, ShoppingCart, Terminal, User, Users, Wallet, Wand2 } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Briefcase,
+  Cpu,
+  Database,
+  Grid,
+  LogOut,
+  Mail,
+  Settings,
+  Shield,
+  ShieldAlert,
+  ShoppingCart,
+  Terminal,
+  User,
+  Users,
+  Wallet,
+  Wand2,
+} from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
@@ -392,7 +421,8 @@ export function App() {
       if (host.startsWith("shop.")) {
         const rootDomain = host.replace(/^shop\./, "");
         const protocol = window.location.protocol;
-        const currentPath = window.location.pathname === "/" ? "/shop" : window.location.pathname;
+        const currentPath =
+          window.location.pathname === "/" ? "/shop" : window.location.pathname;
         window.location.replace(`${protocol}//${rootDomain}${currentPath}`);
       }
     }
@@ -417,8 +447,6 @@ export function App() {
     return "home";
   });
 
-
-
   const navigateTo = (targetId) => {
     if (!targetId) return;
     try {
@@ -429,7 +457,8 @@ export function App() {
     const rawId = String(targetId).trim();
     const cleanId = rawId.replace(/^\//, "");
 
-    const currentHost = typeof window !== "undefined" ? window.location.hostname : "";
+    const currentHost =
+      typeof window !== "undefined" ? window.location.hostname : "";
     const isShopSub = currentHost.startsWith("shop.");
     const cleanKeyLower = cleanId.toLowerCase();
 
@@ -437,7 +466,7 @@ export function App() {
     // okamžite presmerujeme na čistú materskú doménu projekt-nexus.sk/<tlačidlo>!
     if (isShopSub) {
       let targetPath = cleanKeyLower === "home" ? "" : cleanKeyLower;
-      
+
       const idMatchEscape = cleanId.match(/^id[\s_-]?(\d{2})$/i);
       if (idMatchEscape) {
         targetPath = `ID${idMatchEscape}`;
@@ -1482,8 +1511,6 @@ export function App() {
     );
   }
 
-  
-
   return (
     <HelmetProvider>
       <div className="min-h-screen bg-[#03080a] text-[#b3d4d6] font-mono overflow-x-hidden flex flex-col relative text-left">
@@ -1901,33 +1928,33 @@ export function App() {
                   {/* 🛒 3. E-SHOP SURODENCI (Tokenomics & Media)             */}
                   {/* ======================================================= */}
                   <Route
-  path="/shop"
-  element={
-    <GlobalQuestAuth activeUser={userState}>
-      <ShopPage
-        setActiveTab={setActiveTab}
-        userState={userState}
-        themeColor={themeColor}
-        setThemeColor={setThemeColor}
-        onThemeChange={setThemeColor}
-      />
-    </GlobalQuestAuth>
-  }
-/>
-<Route
-  path="/shop/*"
-  element={
-    <GlobalQuestAuth activeUser={userState}>
-      <ShopPage
-        setActiveTab={setActiveTab}
-        userState={userState}
-        themeColor={themeColor}
-        setThemeColor={setThemeColor}
-        onThemeChange={setThemeColor}
-      />
-    </GlobalQuestAuth>
-  }
-/>
+                    path="/shop"
+                    element={
+                      <GlobalQuestAuth activeUser={userState}>
+                        <ShopPage
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </GlobalQuestAuth>
+                    }
+                  />
+                  <Route
+                    path="/shop/*"
+                    element={
+                      <GlobalQuestAuth activeUser={userState}>
+                        <ShopPage
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </GlobalQuestAuth>
+                    }
+                  />
                   <Route
                     path="/shop/documents/*"
                     element={
@@ -2388,14 +2415,16 @@ export function App() {
                 userTier={userTier}
                 themeColor={themeColor}
                 onNavigate={(route) => {
-                  const targetRoute = route.startsWith("/") ? route : `/${route}`;
+                  const targetRoute = route.startsWith("/")
+                    ? route
+                    : `/${route}`;
                   if (typeof navigate === "function") navigate(targetRoute);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 onOpenSystemLog={() => setIsSystemLogOpen(true)}
               />
             </footer>
-        )}
+          )}
 
         {/* ==================================================================== */}
         {/* 2. 🛸 PLÁVAJÚCE UI: HAMBURGER MENU & LASER SCANNER / VIZUÁLNE EFEKTY */}
@@ -2405,7 +2434,9 @@ export function App() {
             <aside
               aria-label="Nexus Navigation Layer"
               className={`fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 ${
-                showGlobalProfile ? "opacity-0 invisible" : "opacity-100 visible"
+                showGlobalProfile
+                  ? "opacity-0 invisible"
+                  : "opacity-100 visible"
               }`}
             >
               <div className="pointer-events-auto">
@@ -2419,7 +2450,7 @@ export function App() {
                 />
               </div>
             </aside>
-        )}
+          )}
 
         {/* ==================================================================== */}
         {/* 3. 🔊 GLOBÁLNY AUDIO ENGINE S 10s ODOZVOU (MATRIX AMBIENT & FX)       */}
