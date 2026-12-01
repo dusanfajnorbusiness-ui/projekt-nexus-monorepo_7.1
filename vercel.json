@@ -5,15 +5,15 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/settings/:path*",
-      "destination": "/index.html"
-    },
-    {
       "source": "/shop/:path*",
       "destination": "/index.html"
     },
     {
       "source": "/operators/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/settings/:path*",
       "destination": "/index.html"
     },
     {
@@ -29,7 +29,11 @@
       "destination": "/index.html"
     },
     {
-      "source": "/((?!assets/|img-nexus/|ns-img/|ads.txt|favicon.ico|robots.txt|sitemap.xml).*)",
+      "source": "/agency/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:path*",
       "destination": "/index.html"
     }
   ]
