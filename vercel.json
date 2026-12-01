@@ -1,26 +1,26 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "apps/main-web/dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.projekt-nexus.sk"
+        }
+      ],
+      "destination": "/shop/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/home", "destination": "/index.html" },
-    { "source": "/shop/assets/(.*)", "destination": "/shop/assets/$1" },
-    { "source": "/shop", "destination": "/shop/index.html" },
-    { "source": "/shop/(.*)", "destination": "/shop/index.html" },
-    { "source": "/blog/assets/(.*)", "destination": "/blog/assets/$1" },
-    { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/blog/(.*)", "destination": "/blog/index.html" },
-    { "source": "/operators/assets/(.*)", "destination": "/operators/assets/$1" },
-    { "source": "/operators", "destination": "/operators/index.html" },
-    { "source": "/operators/(.*)", "destination": "/operators/index.html" },
-    { "source": "/settings/assets/(.*)", "destination": "/settings/assets/$1" },
-    { "source": "/settings", "destination": "/settings/index.html" },
-    { "source": "/settings/(.*)", "destination": "/settings/index.html" },
-    { "source": "/admin/assets/(.*)", "destination": "/admin/assets/$1" },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/((?!assets/|shop/assets/|blog/assets/|operators/assets/|settings/assets/|admin/assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

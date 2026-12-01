@@ -20,6 +20,17 @@
 // shared (51900)
 // ============================================================================
 
+import { defineConfig, mergeConfig } from "vite";
 import createViteConfig from "../../vite.config.base.js";
 
-export default createViteConfig(__dirname, 5171);
+const baseConfig = createViteConfig(__dirname, 5171);
+
+export default defineConfig(
+  mergeConfig(baseConfig, {
+    base: "/",
+    build: {
+      outDir: "dist",
+      emptyOutDir: true
+    }
+  })
+);

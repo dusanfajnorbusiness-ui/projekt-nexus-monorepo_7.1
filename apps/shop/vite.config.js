@@ -20,14 +20,17 @@
 // shared (51900)
 // ============================================================================
 
+import { defineConfig, mergeConfig } from "vite";
 import createViteConfig from "../../vite.config.base.js";
 
-const config = createViteConfig(__dirname, 5175);
+const baseConfig = createViteConfig(__dirname, 5175);
 
-// 🛡️ V20 MONOREPO SUBPATH SHIELD:
-// V produkčnom builde servujeme assety zo sub-cesty /shop/ (alebo relatívne ./)
-export default {
-  ...config,
-  base: process.env.NODE_ENV === "production" ? "/shop/" : "/",
-};
-// ⚡
+export default defineConfig(
+  mergeConfig(baseConfig, {
+    base: "/shop/",
+    build: {
+      outDir: "dist",
+      emptyOutDir: true
+    }
+  })
+);
