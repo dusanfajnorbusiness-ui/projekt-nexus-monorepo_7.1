@@ -4,19 +4,22 @@ import path from "path";
 // ============================================================================
 // 👑 PROJECT NEXUS — OS GENESIS EDITION (V20 MASTER TAILWIND BASE CONFIG)
 // Súbor: config/tailwind.config.base.js
+// Status: 100% WINDOWS FAST-GLOB COMPLIANT (FORWARD SLASHES ONLY)
 // ============================================================================
 
 export const createTailwindConfig = (appDir) => {
-  const rootDir = path.resolve(appDir, "../../");
+  // ⚡ Normalizácia ciest pre Windows (nahradenie \ za / pre Tailwind fast-glob)
+  const normalizedAppDir = (appDir || "").replace(/\\/g, "/");
+  const rootDir = path.resolve(appDir, "../../").replace(/\\/g, "/");
 
   return {
     content: [
-      path.resolve(appDir, "./index.html"),
-      path.resolve(appDir, "./src/**/*.{js,ts,jsx,tsx}"),
-      // 🛡️ AUTOMATICKÉ SKENOVANIE VŠETKÝCH ZDIELANÝCH COMPONENTOV A APPS
-      path.resolve(rootDir, "shared/src/**/*.{js,ts,jsx,tsx}"),
-      path.resolve(rootDir, "shared/components/**/*.{js,ts,jsx,tsx}"),
-      path.resolve(rootDir, "apps/*/src/**/*.{js,ts,jsx,tsx}"),
+      `${normalizedAppDir}/index.html`,
+      `${normalizedAppDir}/src/**/*.{js,ts,jsx,tsx}`,
+      // 🛡️ SKENOVANIE CELÉHO MONOREPA SO SPRÁVNYMI LOMÍTKAMI:
+      `${rootDir}/shared/src/**/*.{js,ts,jsx,tsx}`,
+      `${rootDir}/shared/components/**/*.{js,ts,jsx,tsx}`,
+      `${rootDir}/apps/*/src/**/*.{js,ts,jsx,tsx}`,
     ],
     theme: {
       extend: {
