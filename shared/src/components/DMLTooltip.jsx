@@ -127,38 +127,92 @@ export const DMLTooltip = ({
     DEFAULT_CATEGORY_STYLES[catKey] ||
     DEFAULT_CATEGORY_STYLES;
 
+  const [alignRight, setAlignRight] = useState(false);
+
+  
+
   const termToShow = entry?.term || label || children || slug || title || "UNKNOWN_TERM";
-  const translation = entry?.translation || "Preklad neuvedený";
+  const rawTranslation = entry?.translation || "";
+  const rawCategory = entry?.categoryType || catStyle.type || "IT Pojem";
+
+  // 🧹 V20 ČISTIČKA: Odstránenie zátvoriek a ich obsahu z textov
+  const cleanCategory = String(rawCategory).replace(/\s*\\([^)]*\\)/g, "").trim();
+  const cleanTranslation = rawTranslation
+    ? String(rawTranslation).replace(/\s*\\([^)]*\\)/g, "").trim()
+    : "";
+
   const tooltipText = entry?.tooltip || description || `Sémantický pojem [${termToShow}] nemá priradený popis.`;
-  const categoryType = entry?.categoryType || catStyle.type || "IT Pojem";
 
   const finalTextColor = entry?.textColor || catStyle.text || "text-[#00B4D8]";
   const finalBorderColor = entry?.borderColor || catStyle.border || "border-cyan-500/30";
   const finalBgColor = entry?.bgColor || catStyle.bg || "bg-cyan-500/5";
   const finalHoverBorder = entry?.hoverBorderColor || catStyle.hoverBorder || "hover:border-cyan-400";
   const finalExtraClass = entry?.glow || catStyle.glow || "";
+  const arrowColor = catStyle.hex || "#00B4D8";
+
+  // 📐 UNIFIKOVANÁ DETEKCIA PRE MOBILE AJ DESKTOP (ZAROVNANIE DOVNÚTRA)
+  const [mobileShiftX, setMobileShiftX] = useState(0);
+
+  // 📐 UNIFIKOVANÁ DETEKCIA PRE MOBILE AJ DESKTOP (ZAROVNANIE DOVNÚTRA DISPLEJA)
+  const checkPosition = (el) => {
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+
+    // Desktop logika: prepínanie vpravo/vľavo podľa polovice obrazovky
+    setAlignRight(rect.left > vw / 2);
+
+    // Mobilná logika (< 640px): Dynamické vycentrovanie s 12px mantinelom od okrajov
+    if (vw < 640) {
+      const tooltipWidth = Math.min(vw * 0.88, 320);
+      const wordCenter = rect.left + rect.width / 2;
+      const idealLeft = wordCenter - tooltipWidth / 2;
+      
+      // Ochranné mantinely proti pretečeniu mimo obrazovku
+      const safeLeft = Math.max(12, Math.min(idealLeft, vw - tooltipWidth - 12));
+      
+      // Relatívny posun popoveru voči trigger spanu
+      setMobileShiftX(safeLeft - rect.left);
+    } else {
+      setMobileShiftX(0);
+    }
+  };
 
   const handleToggle = (e) => {
     e.stopPropagation();
+    checkPosition(e.currentTarget);
     setIsOpen((prev) => !prev);
     if (typeof SoundFX !== "undefined" && SoundFX?.click) SoundFX.click();
   };
 
+  const handleMouseEnter = (e) => {
+    checkPosition(e.currentTarget);
+    setIsOpen(true);
+    if (typeof SoundFX !== "undefined" && SoundFX?.hover) SoundFX.hover();
+  };
+
+  // 📍 DESKTOP TRIEDY (SMEROVANIE DOVNÚTRA)
+  const deskPositionClass = alignRight 
+    ? "sm:left-auto sm:right-0 sm:translate-x-0" 
+    : "sm:right-auto sm:left-0 sm:translate-x-0";
+
+  const deskArrowClass = alignRight 
+    ? "sm:left-auto sm:right-4 sm:translate-x-0" 
+    : "sm:right-auto sm:left-4 sm:translate-x-0";
+
   return (
-    <span className="relative inline-block mx-1 z-35">
-      {/* SPAN-ONLY TRIGGER */}
+    <span 
+      className="relative inline-block mx-1"
+      style={{ zIndex: isOpen ? 9999 : "auto" }}
+      onMouseLeave={() => setIsOpen(false)}
+    >
+      {/* SPAN-ONLY TRIGGER (KLIK AJ NÁJAZD) */}
       <span
         role="button"
         tabIndex={0}
         onClick={handleToggle}
-        onMouseEnter={() => {
-          if (typeof SoundFX !== "undefined" && SoundFX?.hover) SoundFX.hover();
-        }}
-        onTouchStart={(e) => {
-          e.stopPropagation();
-          setIsOpen((prev) => !prev);
-          if (typeof SoundFX !== "undefined" && SoundFX?.click) SoundFX.click();
-        }}
+        onMouseEnter={handleMouseEnter}
+        onTouchStart={handleToggle}
         className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border font-mono text-xs md:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer select-none ${finalTextColor} ${finalBorderColor} ${finalBgColor} ${finalHoverBorder} ${finalExtraClass}`}
       >
         <span>{termToShow}</span>
@@ -169,22 +223,44 @@ export const DMLTooltip = ({
       {isOpen && (
         <>
           <span
-            className="fixed inset-0 z-40 bg-transparent block"
+            className="fixed inset-0 bg-transparent block"
+            style={{ zIndex: 9998 }}
             onClick={(e) => {
               e.stopPropagation();
               setIsOpen(false);
             }}
           />
+          {/* HUD POPOVER: VŽDY PRIAMO NAD RIADKOM (BOTTOM-FULL), ZAROVNANÝ DOVNÚTRA ŠÍRKY DISPLEJA */}
           <span
-            className={`absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-72 p-3 rounded-lg bg-[#050A0E] border ${finalBorderColor} shadow-[0_0_20px_rgba(0,0,0,0.9)] text-xs font-mono text-gray-300 animate-fade-in block text-left z-50 ${finalExtraClass}`}
-          >
-            <span
-              className={`font-bold block mb-1 pb-1 border-b border-gray-800 ${finalTextColor}`}
+              style={{ 
+                zIndex: 10000,
+                ...(mobileShiftX !== 0 ? { left: `${mobileShiftX}px` } : {})
+              }}
+              className={`absolute bottom-full mb-2 w-[88vw] max-w-[320px] sm:w-72 sm:max-w-none p-3 rounded-lg bg-[#050A0E] border ${finalBorderColor} shadow-[0_0_35px_rgba(0,0,0,0.98)] text-xs font-mono text-gray-300 animate-fade-in block text-left ${
+                alignRight ? "sm:right-0 sm:left-auto" : "sm:left-0 sm:right-auto"
+              } ${finalExtraClass}`}
             >
-              {termToShow} {translation ? `➔ ${translation}` : ""}
+              {/* 🔻 ŠÍPKA: NA DESKTOPE V ROHU, NA MOBILE UKAZUJE NA SLOVO */}
+              <span
+                className={`hidden sm:block absolute top-full -mt-[1px] w-0 h-0 border-x-[6px] border-x-transparent border-t-[7px] pointer-events-none ${
+                  alignRight ? "right-4" : "left-4"
+                }`}
+                style={{ borderTopColor: arrowColor }}
+              />
+
+            {/* OBSAH BEZ ZBYTOČNÝCH ZÁTVORIEK */}
+            <span
+              className={`font-bold block mb-1 pb-1 border-b border-gray-800 leading-snug ${finalTextColor}`}
+            >
+              <span>{termToShow}</span>
+              {cleanTranslation && (
+                <span className="text-zinc-400 font-normal text-[11px] block sm:inline sm:ml-1.5">
+                  ➔ {cleanTranslation}
+                </span>
+              )}
             </span>
             <span className="text-gray-500 font-bold block mb-1 text-[9px] uppercase tracking-wider font-mono">
-              Kategória: {categoryType}
+              Kategória: {cleanCategory}
             </span>
             <span className="text-gray-400 leading-relaxed block text-[11px] font-normal normal-case">
               {tooltipText}

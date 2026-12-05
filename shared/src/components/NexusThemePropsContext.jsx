@@ -44,18 +44,23 @@ export const NexusThemePropsProvider = ({ children, defaultSubId = "SUB 00" }) =
 
     const path = String(window.location.pathname || "").toLowerCase().trim();
 
-    // Ak sme na domovskej adrese "/"
+    // 1. Kybernetická Psychológia (Koreňový Portál)
     if (path === "/" || path === "") {
-      return { id: "SUB 00", isHome: true };
+      return { id: "SUB 00", dimId: "ID 00", isHome: true, pageType: "cyberPsychology" };
     }
 
-    // Ak URL obsahuje /sub (napr. /sub03) ALEBO /id (napr. /id03, /ID03, /id03-05)
+    // 2. Matričný Kokpit 16D
+    if (path.startsWith("/matrix") || path === "/home") {
+      return { id: "SUB 00", dimId: "ID 00", isHome: true, pageType: "matrix" };
+    }
+
+    // 3. Ak URL obsahuje /sub ALEBO /id
     if (path.includes("/sub") || path.match(/\/id(?:0|1)/)) {
       const num = extractCleanSubNumber(path);
-      return { id: `SUB ${num}`, dimId: `ID ${num}`, isHome: false };
+      return { id: `SUB ${num}`, dimId: `ID ${num}`, isHome: false, pageType: "subdomain" };
     }
 
-    return { id: defaultSubId, isHome: true };
+    return { id: defaultSubId, isHome: true, pageType: "other" };
   }, [defaultSubId]);
 
   const [routeState, setRouteState] = useState(getInitialRouteState);
@@ -100,7 +105,11 @@ export const NexusThemePropsProvider = ({ children, defaultSubId = "SUB 00" }) =
   // 🎨 CHAMELEON ATRIBÚTY PRE CELÚ APLIKÁCIU
   const themeColor = String(currentSub?.color || "#FFFFFF");
   const cleanSubNum = extractCleanSubNumber(activeSubId);
-  const currentSector = isDefaultHome ? "home" : `sub${cleanSubNum}`;
+  const currentSector = useMemo(() => {
+    if (routeState.pageType === "cyberPsychology") return "cyberPsychology";
+    if (routeState.pageType === "matrix") return "matrix";
+    return isDefaultHome ? "home" : `sub${cleanSubNum}`;
+  }, [routeState.pageType, isDefaultHome, cleanSubNum]);
   const operatorTier = "QUEST";
   const currentTier = operatorTier;
 

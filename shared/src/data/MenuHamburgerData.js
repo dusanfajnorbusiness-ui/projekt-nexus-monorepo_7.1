@@ -172,7 +172,14 @@ export const GLOBAL_NEXUS_NAV = [
   },
 
   { label: "UPLINK MODAL", icon: "Radio", url: "/login" },
-  { label: "HOME PAGE", icon: "Home", url: "/" },
+  { 
+    label: "KYBERNETICKÁ PSYCHOLÓGIA", 
+    icon: "Brain", 
+    url: "/", 
+    badge: "SYS06", 
+    color: "#39FF14" 
+  },
+  { label: "HOME PAGE", icon: "Home", url: "/matrix" },
   { label: "BLOG PAGE", icon: "BookOpen", url: "/blog" },
   { label: "OPERÁTORS PAGE", icon: "Users", url: "/operators" },
   { label: "SETTINGS PAGE", icon: "Settings", url: "/settings" },
@@ -294,7 +301,170 @@ export const HAMBURGER_MENU_DATA = {
   ],
 
   // =============================================================================================
-  // 2. 🍔 HomePage — HAMBURGER MENU DATA (V20 OS GENESIS)
+  // 👑 2A. 🍔 Manifest — KYBERNETICKÁ PSYCHOLÓGIA (V20 OS GENESIS)
+  // URL: / // STATUS: MASTER MANIFESTO // SMOOTH SCROLL ANCHORS
+  // =============================================================================================
+  cyberPsychology: [
+    
+    { isDivider: true, label: "KYBERNETICKÁ PSYCHOLÓGIA // SYS06" },
+    {
+      label: "00. Definícia & Východisko",
+      targetId: "sec-hero",
+      icon: "Terminal",
+      url: "/",
+      badge: "SYS06",
+      color: "#39FF14",
+    },
+    {
+      label: "Výstraha: The Painkiller",
+      targetId: "sec-warning",
+      icon: "AlertTriangle",
+      url: "/",
+      badge: "ALERT",
+      color: "#FF003C",
+    },
+    {
+      label: "01. Mapa Skafandra (Hardvér)",
+      targetId: "sec-skafander",
+      icon: "Activity",
+      url: "/",
+      badge: "HARDWARE",
+      color: "#39FF14",
+    },
+    {
+      label: "02. História Vzniku (48r Vývoj)",
+      targetId: "sec-history",
+      icon: "Compass",
+      url: "/",
+      badge: "ARCHIVE",
+      color: "#00f3ff",
+    },
+    {
+      label: "03. CPU Usage & Termálny Kolaps",
+      targetId: "sec-thermal",
+      icon: "Flame",
+      url: "/",
+      badge: "CPU",
+      color: "#FFAA00",
+    },
+    {
+      label: "04. The Trinity Protocol",
+      targetId: "sec-trinity",
+      icon: "Shield",
+      url: "/",
+      badge: "TRINITY",
+      color: "#FF003C",
+    },
+    {
+      label: "05. Pre koho je / nie je",
+      targetId: "sec-filter",
+      icon: "CheckCircle2",
+      url: "/",
+      badge: "FILTER",
+      color: "#39FF14",
+    },
+    {
+      label: "06. The Painkiller & 16 DIM",
+      targetId: "sec-painkiller",
+      icon: "Layers",
+      url: "/",
+      badge: "CORE",
+      color: "#39FF14",
+    },
+    {
+      label: "07. Podstata a Ontológia Bytia",
+      targetId: "sec-philosophy",
+      icon: "Eye",
+      url: "/",
+      badge: "ONTOLOGY",
+      color: "#BC13FE",
+    },
+    {
+      label: "08. IT Lexikón vs. Biológia",
+      targetId: "sec-lexicon",
+      icon: "Binary",
+      url: "/",
+      badge: "LEXICON",
+      color: "#00F3FF",
+    },
+    { isDivider: true, label: "⚡ PREPÍNAČ ROZHRANIA OS GENESIS" },
+    {
+      label: "PREPNÚŤ NA: KOKPIT (16 DIM MATRIX)",
+      icon: "LayoutGrid",
+      url: "/matrix",
+      badge: "KOKPIT",
+      color: "#00f3ff",
+    },
+
+    ...KOGNITIVE_DIM_NAV,
+    ...SYSTEM_MODUL_NAV,
+    ...TRIPLE_USER_NAV,
+    ...GLOBAL_NEXUS_NAV,
+    ...SHOP_MEDIA_NAV,
+    ...LOGOUT_NEXUS_NAV,
+  ],
+
+    // =============================================================================================
+  // 2B. 🍔 Matrix Kokpit — HAMBURGER MENU DATA (V20 OS GENESIS)
+  // URL: /matrix // STATUS: 16D COCKPIT // SMOOTH SCROLL ANCHORS
+  // =============================================================================================
+  matrix: [
+    
+    { isDivider: true, label: "SYSTÉM & PRÁVNE DÁTA" },
+    {
+      label: "Obchodné podmienky",
+      targetId: "nexus-vop-section",
+      icon: "FileText",
+      url: "/vop",
+    },
+    {
+      label: "Ochrana údajov (GDPR)",
+      targetId: "nexus-privacy-section",
+      icon: "Lock",
+      url: "/privacy",
+    },
+    {
+      label: "Filozofia Systému",
+      targetId: "nexus-home-filosophy",
+      icon: "BookOpen",
+      url: "/matrix", // 🛑 Zostáva na /matrix, neodskakuje na "/"!
+    },
+    {
+      label: "Bannery & Promo",
+      targetId: "nexus-home-banners",
+      icon: "Sparkles",
+      url: "/matrix", // 🛑 Zostáva na /matrix, neodskakuje na "/"!
+    },
+    {
+      label: "Radar & Filtre",
+      targetId: "nexus-home-toolbar",
+      icon: "Filter",
+      url: "/matrix", // 🛑 Zostáva na /matrix, neodskakuje na "/"!
+    },
+    { isDivider: true, label: "⚡ PREPÍNAČ ROZHRANIA OS GENESIS" },
+    {
+      label: "PREPNÚŤ NA: PORTÁL (KYBERPSYCHOLÓGIA)",
+      icon: "Brain",
+      url: "/",
+      badge: "SYS06",
+      color: "#39FF14",
+    },
+
+    ...KOGNITIVE_DIM_NAV,
+    ...SYSTEM_MODUL_NAV,
+    ...TRIPLE_USER_NAV,
+    ...GLOBAL_NEXUS_NAV,
+    ...SHOP_MEDIA_NAV,
+    ...LOGOUT_NEXUS_NAV,
+  ],
+
+  // 🛡️ Zrkadlenie pre spätnú kompatibilitu ak niekde v kóde ostal dopyt na "home":
+  get home() {
+    return this.matrix;
+  },
+
+  // =============================================================================================
+  // 2C. 🍔 HomePage — HAMBURGER MENU DATA (V20 OS GENESIS)
   // File: src/pages/HomePage.jsx
   // =============================================================================================
   home: [

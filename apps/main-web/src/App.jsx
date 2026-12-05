@@ -48,21 +48,10 @@ import { GlobalProfil } from "@shared/components/GlobalProfil.jsx";
 import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
 import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
-import {
-  AuthRoute,
-  PublicRoute,
-  StrictRoute,
-} from "@shared/components/NexusRouting.jsx";
-import {
-  NexusThemePropsProvider,
-  useNexusThemeProps,
-} from "@shared/components/NexusThemePropsContext.jsx";
+import { AuthRoute, PublicRoute, StrictRoute } from "@shared/components/NexusRouting.jsx";
+import { NexusThemePropsProvider, useNexusThemeProps } from "@shared/components/NexusThemePropsContext.jsx";
 import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
-import {
-  getMediaData,
-  GLOBAL_MEDIA_REGISTER,
-  SYSTEM_STANDBY_AWAITING,
-} from "@shared/data/GlobalMediaPlayerBRAND.js";
+import { getMediaData, GLOBAL_MEDIA_REGISTER, SYSTEM_STANDBY_AWAITING } from "@shared/data/GlobalMediaPlayerBRAND.js";
 // 🗄️ 2. DÁTA A REGISTRE (@shared/data/)
 import { DIMENSIONS, getTierColor } from "@shared/data/nexusConfig.js";
 import { checkPermission } from "@shared/data/permissionsRegistry.js";
@@ -84,28 +73,12 @@ import ShopImageMedia from "@shop/components/ShopImageMedia.jsx";
 import ShopVideoMedia from "@shop/components/ShopVideoMedia.jsx";
 import ShopPage from "@shop/pages/ShopPage.jsx";
 import UplinkModal from "@uplink/pages/UplinkModal.jsx";
-import {
-  Activity,
-  AlertTriangle,
-  Briefcase,
-  Cpu,
-  Database,
-  Grid,
-  LogOut,
-  Mail,
-  Settings,
-  Shield,
-  ShieldAlert,
-  ShoppingCart,
-  Terminal,
-  User,
-  Users,
-  Wallet,
-  Wand2,
-} from "lucide-react";
+import { Activity, AlertTriangle, Briefcase, Cpu, Database, Grid, LogOut, Mail, Settings, Shield, ShieldAlert, ShoppingCart, Terminal, User, Users, Wallet, Wand2 } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+
+import { CyberPsychologyPage } from "./pages/CyberPsychologyPage.jsx";
 
 export const CORE_VERSION = "SK-App V20.95_STABLE";
 
@@ -413,6 +386,8 @@ export function App() {
           displayName: "GUEST_ENTITY",
         },
   );
+
+  
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1320,15 +1295,15 @@ export function App() {
             clearNexusCookie();
             localStorage.removeItem("nexus_active_identity");
             setUserState(DEFAULT_USER_STATE);
-            setShowUplink(false); // Host po odhlásení ostáva v Matrixe
+            setShowUplink(false);
             setFirebaseUser(null);
           } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
             handleSession(newSession);
           }
         });
 
-        // TOTO TI CHÝBALO: Správne odhlásenie listenera a uzatvorenie TRY bloku!
-        return () => subscription.unsubscribe();
+        // 🛡️ Uložíme referenciu do premennej dostupnej pre React cleanup
+        authSubscription = subscription;
       } catch (e) {
         console.error("Auth Init Error:", e);
         setIsBooting(false);
@@ -1338,17 +1313,18 @@ export function App() {
     initAuth();
 
     // 🛑 ULTIMÁTNA ZÁCHRANNÁ BRZDA (Failsafe)
-    // Ak by Supabase náhodou zamrzol a neposlal odpoveď, o 3.5 sekundy sa UI odomkne násilím!
     const failsafe = setTimeout(() => {
       setIsBooting(false);
     }, 3500);
 
-    // CLEAN-UP PRI ZAVRETÍ APPKY (Zabraňuje Memory Leakom)
+    // CLEAN-UP PRI ZAVRETÍ APPKY (Zabraňuje duplicitným listenerom)
     return () => {
       clearTimeout(failsafe);
-      if (authSubscription) authSubscription.unsubscribe();
+      if (authSubscription && typeof authSubscription.unsubscribe === "function") {
+        authSubscription.unsubscribe();
+      }
     };
-  }, []); // 🛑 TU SA KONČÍ USE EFFECT PRE AUTH.
+  }, []);
 
   useEffect(() => {
     if (!userState.isGuest && userState.email && userState.email !== "quest") {
@@ -1885,12 +1861,28 @@ export function App() {
                     path="/"
                     element={
                       <PublicRoute>
+                        <CyberPsychologyPage
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                          setShowUplink={setShowUplink}
+                        />
+                      </PublicRoute>
+                    }
+                  />
+                  <Route
+                    path="/matrix/*"
+                    element={
+                      <PublicRoute>
                         <HomePage
                           setActiveTab={setActiveTab}
                           userState={userState}
                           themeColor={themeColor}
                           setThemeColor={setThemeColor}
                           onThemeChange={setThemeColor}
+                          setShowUplink={setShowUplink}
                         />
                       </PublicRoute>
                     }
@@ -1905,6 +1897,7 @@ export function App() {
                           themeColor={themeColor}
                           setThemeColor={setThemeColor}
                           onThemeChange={setThemeColor}
+                          setShowUplink={setShowUplink}
                         />
                       </PublicRoute>
                     }

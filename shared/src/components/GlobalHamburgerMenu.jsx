@@ -16,6 +16,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 const CHAMELEON_COLOR_MAP = {
   uplink: "#00f3ff",
   home: "#39FF14",
+  cyberPsychology: "#39FF14",
+  matrix: "#39FF14",
   shop: "#FFD700",
   videos: "#FF0000",
   audios: "#FF003C",
@@ -112,6 +114,16 @@ export const GlobalHamburgerMenu = ({
   // 🧠 AUTO-SENSE KONTEXTU Z URL LIŠTY (Rieši prepínanie medzi 6 súrodencami a dimenziami)
   const detectedTab = useMemo(() => {
     const path = String(location.pathname || "").toLowerCase();
+
+    // 1. Ak je aktívny profil alebo inbox modal
+    if (activeModal === "profil") return "profil";
+    if (activeModal === "messages") return "messages";
+
+    // 2. Koreňová adresa / JE Kyberpsychológia (Manifest)
+    if (path === "/" || path === "") return "cyberPsychology";
+
+    // 3. Matričný kokpit
+    if (path.startsWith("/matrix") || path === "/home") return "matrix";
 
     // 1. ŠESŤ SÚRODENCOV OBCHODU (Najvyššia priorita detekcie z URL)
     if (path.includes("/shop/audios") || path === "/audios") return "audios";
